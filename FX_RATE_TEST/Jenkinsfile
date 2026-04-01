@@ -20,9 +20,9 @@ pipeline {
                 echo "Fetching exchange rate: ${params.FROM_CURRENCY} -> ${params.TO_CURRENCY}"
                 script {
                     if (isUnix()) {
-                        sh "python3 fetch_rate.py ${params.FROM_CURRENCY} ${params.TO_CURRENCY}"
+                        sh "python3 FX_RATE_TEST/fetch_rate.py ${params.FROM_CURRENCY} ${params.TO_CURRENCY}"
                     } else {
-                        bat "python fetch_rate.py ${params.FROM_CURRENCY} ${params.TO_CURRENCY}"
+                        bat "python FX_RATE_TEST\\fetch_rate.py ${params.FROM_CURRENCY} ${params.TO_CURRENCY}"
                     }
                 }
             }
